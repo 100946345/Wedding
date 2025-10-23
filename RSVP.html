@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RSVP — Elaine & Dustin Trosko</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <h1 class="couple-name">ELAINE &amp; DUSTIN</h1>
+    <nav class="nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="schedule.html">Schedule</a></li>
+        <li class="active"><a href="rsvp.html">RSVP</a></li>
+        <li><a href="wedding-party.html">Wedding Party</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- RSVP Section -->
+  <main class="rsvp">
+    <div class="rsvp-box">
+      <p>
+        Please enter the first and last name of one member of your party below.                     
+        If you're responding for you and a guest (or your family), you'll be able to RSVP for your entire group on the next page.
+      </p>
+
+    <form class="rsvp-form" id="rsvp-form">
+        <div class="input-wrapper">
+          <input
+            class="input-field"
+            id="guest-search-form"
+            name="guest-name"
+            type="text"
+            placeholder="First and Last name"
+            required
+          />
+          <span class="example-text">
+            Ex. Sarah Fortune (not The Fortune Family or Dr. & Mr. Fortune)
+          </span>
+        </div>
+
+        <button type="submit" class="submit-btn">Continue</button>
+      </form>
+    </div>
+    
+    <div id="search-results"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Elaine &amp; Dustin. Designed with love.</p>
+  </footer>
+</body>
+</html>
+
+
+
+<script>
+  const guestList = [
+  "Alex Antunes",
+  "Nada",
+  ...Array.from({ length: 80 }, (_, i) => `guest${i + 1}`),
+  "Elaine Balboa"
+];
+
+  const form = document.getElementById("rsvp-form");
+  const input = document.getElementById("guest-search-form");
+  const resultsContainer = document.getElementById("search-results");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    searchNames();
+  });
+
+  function searchNames() {
+    const value = input.value.trim();
+    resultsContainer.innerHTML = "";
+
+    if (!value) return;
+
+    const matches = guestList.filter(name => name.toLowerCase().includes(value.toLowerCase()));
+
+    if (matches.length > 0) {
+      const infoLine = document.createElement("p");
+      infoLine.textContent = "Select your info below or try searching again.";
+      resultsContainer.appendChild(infoLine);
+
+      matches.forEach(name => {
+        const div = document.createElement("div");
+        div.className = "result-item";
+
+        const span = document.createElement("span");
+        span.textContent = name;
+
+        const btn = document.createElement("button");
+        btn.textContent = "Select";
+        btn.onclick = () => {
+          input.value = name;          // fills input with the selected name
+          resultsContainer.innerHTML = ""; // clears results
+        };
+
+        div.appendChild(span);
+        div.appendChild(btn);
+        resultsContainer.appendChild(div);
+      });
+
+      const footerMsg = document.createElement("p");
+      footerMsg.id = "search-message";
+      footerMsg.textContent = "If none of these are you, please reach out to the couple to see exactly how they entered your details.";
+      resultsContainer.appendChild(footerMsg);
+    } else {
+      const noMatch = document.createElement("p");
+      noMatch.id = "search-message";
+      noMatch.textContent = "No matches found. Please try again.";
+      resultsContainer.appendChild(noMatch);
+    }
+  }
+</script>
